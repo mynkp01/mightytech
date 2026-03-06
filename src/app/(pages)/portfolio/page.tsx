@@ -1,0 +1,73 @@
+import { zoomIn } from "@/components/ui/Variants";
+import dynamic from "next/dynamic";
+const AnimatedWrapper = dynamic(
+  () => import("@/components/ui/AnimatedWrapper"),
+  {
+    ssr: true,
+  }
+);
+const AnimatedButton = dynamic(() => import("@/components/ui/AnimatedButton"), {
+  ssr: true,
+});
+
+const CollaborateForm = dynamic(() => import("@/components/CollaborateForm"), {
+  ssr: true,
+});
+const FaqSection = dynamic(() => import("@/components/FaqSection"), {
+  ssr: true,
+});
+const NewsLatter = dynamic(() => import("@/components/NewsLatter"), {
+  ssr: true,
+});
+const OurBlog = dynamic(() => import("@/components/OurBlog"), {
+  ssr: true,
+});
+const Testimonial = dynamic(() => import("@/components/Testimonial"), {
+  ssr: true,
+});
+const PortfolioList = dynamic(() => import("@/components/PortfolioList"), {
+  ssr: true,
+});
+
+function page() {
+  return (
+    <div className="rounded-b-2xl bg-white flex flex-col gap-6 sm:gap-10 lg:gap-16 py-10">
+      <div className="flex flex-col gap-6 sm:gap-10 lg:gap-16 container mx-auto px-4">
+        {/* What We’ve Built Together section */}
+        <AnimatedWrapper variant={zoomIn(0.2)}>
+          <div className="space-y-5 sm:space-y-10">
+            <AnimatedButton name="What We’ve Built Together" />
+            <h2 className="heading-dark">Designs That Speak for Themselves</h2>
+            <p className="text-500">
+              We create intuitive, user-centric designs that not only look great
+              but also deliver results. Each project tells a story of
+              creativity, strategy, and purpose—crafted to make an impact.
+            </p>
+          </div>
+        </AnimatedWrapper>
+        {/* portfolio list section */}
+        <PortfolioList />
+      </div>
+      {/* our blog section */}
+      <OurBlog />
+      <div className="flex flex-col gap-6 sm:gap-10 lg:gap-16 container mx-auto px-4">
+        {/* testimonial section */}
+        <Testimonial />
+        {/* newslatter section */}
+        <NewsLatter
+          title={"Ready to Explore Exponential Growth?"}
+          description={
+            "We’re excited to connect and explore how our Exponential Transformation approach can create new opportunities for your business. By leveraging cutting-edge strategies and technologies, we help unlock innovation and drive sustainable growth."
+          }
+          buttoname1={"Schedule a Quick Call Now"}
+        />
+        {/* CollaborateForm section */}
+        <CollaborateForm />
+        {/* faq section */}
+        <FaqSection />
+      </div>
+    </div>
+  );
+}
+
+export default page;

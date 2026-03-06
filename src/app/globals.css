@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: #161616;
+}
+
+/* gray paragraph */
+
+.text-400 {
+  @apply text-black/60 text-base font-normal;
+}
+
+.text-500 {
+  @apply text-black/60 text-base font-medium;
+}
+
+.text-700 {
+  @apply text-black text-xl font-medium;
+}
+
+/* black-text */
+
+.text-black-400 {
+  @apply text-black text-base font-medium;
+}
+
+/* footer title */
+
+.text-400-white {
+  @apply text-white text-base md:text-lg font-normal;
+}
+
+.text-600 {
+  @apply text-white text-2xl font-semibold;
+}
+
+/* --- Headings --- */
+
+/* Main hero heading, e.g., "Your new home is just a click away" */
+.heading-white {
+  @apply text-white font-bold text-3xl/snug md:text-5xl/snug xl:text-6xl/snug;
+}
+
+.heading-white-500 {
+  @apply text-white font-medium text-2xl/snug sm:text-3xl/snug lg:text-5xl/snug;
+}
+
+/* Large section headings, e.g., "Our Services", "Featured Properties" */
+.heading-dark {
+  @apply text-black font-bold text-3xl/snug md:text-5xl/snug xl:text-6xl/snug;
+}
+
+.heading-dark-500 {
+  @apply text-black font-medium text-2xl/snug sm:text-3xl/snug lg:text-5xl/snug;
+}
+
+/* Sub-headings for cards/sections, e.g., "Buy a home", "Beautiful Villa" */
+.sub-heading-dark {
+  @apply text-black font-semibold text-xl md:text-2xl;
+}
+
+/* Headings used in the footer sections, e.g., "About Us", "Contact Us" */
+.sub-heading-white {
+  @apply text-white font-medium text-xl md:text-2xl;
+}
+
+/* --- Body / Paragraph Text --- */
+
+.text-400-dark {
+  @apply text-black/70 text-base font-normal;
+}
+
+.body-text-dark-medium {
+  @apply text-black/70 text-base font-medium;
+}
+
+/* Larger white body text, e.g., "Find your dream property" below hero heading, or CTA text */
+.body-text-white-large {
+  @apply text-white text-lg md:text-xl font-medium;
+}
+
+/* Standard white body text with normal font weight, e.g., footer links, lighter descriptions */
+.body-text-white-normal {
+  @apply text-white/60 text-base md:text-lg font-normal;
+}
+
+/* Standard white body text with medium font weight */
+.body-text-white-medium {
+  @apply text-white text-base font-medium;
+}
+
+/* --- Detail & Price Text --- */
+
+/* Smaller detail text for dark backgrounds, e.g., property locations, dates */
+.detail-text-dark {
+  @apply text-white/60 text-sm font-normal;
+}
+
+/* Smaller detail text for white backgrounds, e.g., footer links */
+.detail-text-white {
+  @apply text-white/30 text-sm font-normal;
+}
+
+/* Specific style for property prices */
+.content-text {
+  @apply text-black font-semibold text-xl md:text-3xl/normal;
+}
+
+/* Style for input field placeholder text */
+.input-placeholder {
+  @apply text-white/40 text-base font-normal;
+}
+
+/* --- Button Text --- */
+
+/* Common style for white text on buttons */
+.btn-text-white {
+  @apply text-white text-sm sm:text-base font-normal;
+}
+
+/* Button css */
+
+.arrow-out {
+  transition: transform 0.3s ease-in-out 0.15s, opacity 0.3s ease-in-out 0.15s;
+}
+
+.group:hover .arrow-out {
+  transform: translate(12px, -12px);
+  opacity: 0;
+}
+
+.arrow-in {
+  transform: translate(-12px, 12px);
+  transition: transform 0.3s ease-in-out 0.15s, opacity 0.3s ease-in-out 0.15s;
+}
+
+.group:hover .arrow-in {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+
+.font-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px #161616;
+}
+
+/* HTML: <div class="curved-edge"></div> */
+.curved-edge {
+  /* --c: 33px;
+  aspect-ratio: 1;
+  width: 390px;
+  height: 129px;
+  -webkit-mask: radial-gradient(
+      96% var(--c) at 50% var(--c),
+      #0000 calc(100% - 5px),
+      #000
+    )
+    0 calc(-1 * var(--c));
+  mask: radial-gradient(
+      100% var(--c) at 50% var(--c),
+      #0000 calc(100% - 8px),
+      #000
+    )
+    0 calc(-1 * var(--c));
+  background: #54439c;
+  margin-top: -30px;
+  max-width: -webkit-fill-available;
+  margin: auto -5px; */
+  width: 396px;
+  background-color: #54439c;
+  mask-image: url("../../public/shape.png");
+  -webkit-mask-image: url("../../public/shape.png");
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-position: center;
+  -webkit-mask-position: center;
+  z-index: 1;
+  margin: -5px -8px auto;
+  max-width: -webkit-fill-available;
+}
+
+@media screen and (max-width: 1023px) {
+  .curved-edge {
+    /* --c: 33px;
+    aspect-ratio: 1;
+    width: 247px;
+    height: 107px;
+    -webkit-mask: radial-gradient(
+        96% var(--c) at 50% var(--c),
+        #0000 calc(100% - 5px),
+        #000
+      )
+      0 calc(-1 * var(--c));
+    mask: radial-gradient(
+        100% var(--c) at 50% var(--c),
+        #0000 calc(100% - 8px),
+        #000
+      )
+      0 calc(-1 * var(--c));
+    background: #54439c;
+    margin-top: -33px;
+    max-width: -webkit-fill-available;
+    margin: auto -5px; */
+    width: 248px;
+    background-color: #54439c;
+    mask-image: url("../../public/shape.png");
+    -webkit-mask-image: url("../../public/shape.png");
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    mask-position: center;
+    -webkit-mask-position: center;
+    z-index: 1;
+    margin: -5px -5px auto;
+    max-width: -webkit-fill-available;
+  }
+}
+
+@media screen and (max-width: 639px) {
+  .curved-edge {
+    /* --c: 20px;
+    aspect-ratio: 1;
+    width: 198px;
+    height: 72px;
+    -webkit-mask: radial-gradient(
+        96% var(--c) at 50% var(--c),
+        #0000 calc(100% - 5px),
+        #000
+      )
+      0 calc(-1 * var(--c));
+    mask: radial-gradient(
+        100% var(--c) at 50% var(--c),
+        #0000 calc(100% - 8px),
+        #000
+      )
+      0 calc(-1 * var(--c));
+    background: #54439c;
+    margin-top: -20px;
+    max-width: -webkit-fill-available;
+    margin: auto -5px; */
+    width: 198px;
+    background-color: #54439c;
+    mask-image: url("../../public/shape.png");
+    -webkit-mask-image: url("../../public/shape.png");
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    mask-position: center;
+    -webkit-mask-position: center;
+    z-index: 1;
+    margin: -5px -4px auto;
+    max-width: -webkit-fill-available;
+  }
+}
